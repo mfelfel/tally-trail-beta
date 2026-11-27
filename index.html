@@ -31,6 +31,13 @@
   .iphone { display: none; }
   .is-iphone .iphone { display: block; }
   .is-iphone .android-only { opacity: .55; }
+  .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin-top: 12px; }
+  .shots figure { flex: 0 0 170px; margin: 0; scroll-snap-align: start; }
+  .shot { position: relative; border-radius: 14px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+  .shot img { display: block; width: 100%; height: auto; }
+  .ring { position: absolute; border: 3px solid #E5484D; border-radius: 999px; box-shadow: 0 0 0 3px rgba(229,72,77,.25); }
+  .shots figcaption { font-size: 14px; margin-top: 6px; color: var(--muted); }
+  .shots figcaption b { color: var(--ink); }
 </style>
 </head>
 <body>
@@ -53,7 +60,7 @@
   <div class="card android-only">
     <h2>Installing, the first time</h2>
     <ol>
-      <li>Tap <b>Download for Android</b>. The file is about 60 MB, so Wi-Fi is best.</li>
+      <li>Tap <b>Download for Android</b>. The file is about 20 MB.</li>
       <li>Open the downloaded file (from the notification, or your browser's Downloads).</li>
       <li>Android asks whether your browser may install apps. Tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</li>
       <li>Tap <b>Install</b>. If Play Protect warns that it doesn't recognise the app, tap <b>More details</b>, then <b>Install anyway</b>. It's a test build that isn't on the Play Store yet.</li>
@@ -70,10 +77,32 @@
     <h2>How to test</h2>
     <ul>
       <li>Play whenever you feel like it, as much or as little as you like. There's no need to play every day: what helps most is seeing how you'd really play.</li>
-      <li>Twice during the three weeks, after the first week and at the end, you'll be asked to send your stats: in the game, open Settings &gt; <b>Send my stats</b> and send the file back to whoever invited you.</li>
+      <li>Twice during the three weeks, after the first week and at the end, you'll be asked to send your stats: in the game, open Settings &gt; <b>Send my stats</b> and send the file back to whoever invited you. The pictures below show where.</li>
       <li>Something broken, confusing or fun? Say so any time, in your own words.</li>
       <li>At the end there's a five-minute chat about how it went.</li>
     </ul>
+  </div>
+
+  <div class="card">
+    <h2>How to send your stats</h2>
+    <div class="shots">
+      <figure>
+        <div class="shot"><img src="shots/home.png" alt="The game's home screen" loading="lazy">
+          <span class="ring" style="left:81%;top:9%;width:15%;height:6.6%"></span></div>
+        <figcaption><b>1.</b> On the home screen, tap the <b>gear</b> at the top right.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="shots/settings.png" alt="Settings" loading="lazy">
+          <span class="ring" style="left:2%;top:43.6%;width:96%;height:6.8%;border-radius:14px"></span></div>
+        <figcaption><b>2.</b> In Settings, tap <b>Send my stats</b>.</figcaption>
+      </figure>
+      <figure>
+        <div class="shot"><img src="shots/send.png" alt="Send my stats" loading="lazy">
+          <span class="ring" style="left:3%;top:63.2%;width:94%;height:5.4%"></span></div>
+        <figcaption><b>3.</b> Read what's in the file, tap <b>Send my stats</b>, then pick email, WhatsApp or anything else.</figcaption>
+      </figure>
+    </div>
+    <p class="muted">Swipe sideways if you can't see all three.</p>
   </div>
 
   <div class="card">
