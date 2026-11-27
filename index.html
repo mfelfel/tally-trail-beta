@@ -25,7 +25,7 @@
   .download { display: block; text-align: center; text-decoration: none; background: var(--amber); color: #2a2100; font-weight: 700; font-size: 19px; padding: 16px; border-radius: 14px; }
   .download:active { transform: scale(.98); }
   .version { text-align: center; color: var(--muted); font-size: 15px; margin: 10px 0 0; }
-  ol { margin: 0; padding-left: 22px; }
+  ol, ul { margin: 0; padding-left: 22px; }
   li { margin: 0 0 8px; }
   .muted { color: var(--muted); font-size: 15px; }
   .iphone { display: none; }
@@ -67,6 +67,16 @@
   </div>
 
   <div class="card">
+    <h2>How to test</h2>
+    <ul>
+      <li>Play whenever you feel like it, as much or as little as you like. There's no need to play every day: what helps most is seeing how you'd really play.</li>
+      <li>Twice during the three weeks, after the first week and at the end, you'll be asked to send your stats: in the game, open Settings &gt; <b>Send my stats</b> and send the file back to whoever invited you.</li>
+      <li>Something broken, confusing or fun? Say so any time, in your own words.</li>
+      <li>At the end there's a five-minute chat about how it went.</li>
+    </ul>
+  </div>
+
+  <div class="card">
     <h2>Your privacy</h2>
     <p>The game works offline and sends nothing anywhere. It keeps a record of how you play on your phone. To help with testing, you can send that record yourself: Settings &gt; <b>Send my stats</b> shows what's in it first.</p>
   </div>
@@ -76,13 +86,14 @@
 <script>
   // iPhones and iPads see the note at the top first.
   if (/iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('is-iphone');
-  // The newest build's number and date, from GitHub (the download link always points at it).
+  // The newest build's version and date, from GitHub (the download link always points at it).
+  // Releases are named by version, phase.stage.build (D150): "Version 2.4.49, 27 November 2026".
   fetch('https://api.github.com/repos/mfelfel/tally-trail-beta/releases/latest')
     .then(r => r.ok ? r.json() : null)
     .then(release => {
       if (!release) return;
       const date = new Date(release.published_at).toLocaleDateString(undefined, { day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('version').textContent = release.name + ', ' + date;
+      document.getElementById('version').textContent = (/^\d/.test(release.name) ? 'Version ' : '') + release.name + ', ' + date;
     })
     .catch(() => {});
 </script>
