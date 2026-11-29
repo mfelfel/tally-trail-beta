@@ -7,13 +7,20 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Tally Trail: test build</title>
 <link rel="icon" href="icon-512.png">
-<meta name="theme-color" content="#FBF8FF">
+<meta name="theme-color" content="#FCF8F0">
 <style>
-  /* The game's own look (D163): white, with its indigo Material palette and pill buttons. */
+  /* The game's own look (D163, D177): Sanzo Wada's Ivory Buff, Yellow Ocher and Deep Lyons Blue, light and dark. */
   :root {
-    --primary: #4F5B92; --on-primary: #ffffff; --primary-container: #DEE0FF; --on-primary-container: #0A154B;
-    --tertiary-container: #FFD7F1; --ink: #1B1B21; --muted: #46464F; --outline: #777680;
-    --surface: #FBF8FF; --card: #F1EFF7;
+    --primary: #1C4286; --on-primary: #ffffff; --primary-container: #D9E1F5; --on-primary-container: #0B1F45;
+    --tertiary-container: #F6E4B8; --ink: #1A1F2E; --muted: #4A5068; --outline: #7D8293;
+    --surface: #FCF8F0; --card: #F4EDDF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --primary: #A9BEF2; --on-primary: #0E2350; --primary-container: #2A4580; --on-primary-container: #DCE4FA;
+      --tertiary-container: #4A3A12; --ink: #F1E8D6; --muted: #C4BCA9; --outline: #8D93A6;
+      --surface: #11182A; --card: #1A2337;
+    }
   }
   * { box-sizing: border-box; }
   body { margin: 0; font: 17px/1.5 Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--surface); }
@@ -40,7 +47,7 @@
   .is-iphone .android-only { opacity: .55; }
   .shots { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 8px; margin-top: 12px; }
   .shots figure { flex: 0 0 170px; margin: 0; scroll-snap-align: start; }
-  .shot { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid #E3E1EC; }
+  .shot { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--outline); }
   .shot img { display: block; width: 100%; height: auto; }
   .ring { position: absolute; border: 3px solid #E5484D; border-radius: 999px; box-shadow: 0 0 0 3px rgba(229,72,77,.25); }
   .shots figcaption { font-size: 14px; margin-top: 6px; color: var(--muted); }
